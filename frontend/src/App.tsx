@@ -551,7 +551,7 @@ export function App() {
                       }`}
                     >
                       <Flame className="h-4 w-4" aria-hidden="true" />
-                      <span>{lang === "ru" ? "Обогрев" : "Жылытуу"}</span>
+                      <span>{lang === "ru" ? "Теплопушки" : "Жылыткыч"}</span>
                       <span className="font-mono-num text-[10px] opacity-90">
                         {actuators.heater_on
                           ? lang === "ru"

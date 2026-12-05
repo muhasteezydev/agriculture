@@ -309,7 +309,7 @@ export class LocalSimEngine {
       delivered_real_telegram: false,
       buttons: [
         { id: "sprinkler_toggle", label_ru: "💧 Полив", label_kg: "💧 Сугаруу" },
-        { id: "heater_toggle", label_ru: "🔥 Обогрев", label_kg: "🔥 Жылытуу" },
+        { id: "heater_toggle", label_ru: "🔥 Теплопушки", label_kg: "🔥 Жылыткыч" },
       ],
     },
   ];
@@ -462,10 +462,10 @@ export class LocalSimEngine {
       const newVent = rec.vent && !newHeat;
 
       if (pred.failsafe_triggered) {
-        this.actuators.last_trigger_reason = `Аварийная защита: лист ${this.getCurrentLeaf().toFixed(1)}°C — полив и обогрев включены`;
+        this.actuators.last_trigger_reason = `Аварийная защита: лист ${this.getCurrentLeaf().toFixed(1)}°C — полив и теплопушки включены`;
         this.actuators.last_trigger_reason_kg = `Авариялык коргоо: жалбырак ${this.getCurrentLeaf().toFixed(1)}°C — сугаруу жана жылытуу күйүк`;
       } else if (newSpr || newHeat) {
-        const activeRu = [newSpr ? "полив" : "", newHeat ? "обогрев" : ""].filter(Boolean).join(" и ");
+        const activeRu = [newSpr ? "полив" : "", newHeat ? "теплопушки" : ""].filter(Boolean).join(" и ");
         const activeKg = [newSpr ? "сугаруу" : "", newHeat ? "жылытуу" : ""].filter(Boolean).join(" жана ");
         this.actuators.last_trigger_reason = `Защита работает: включён ${activeRu} (риск ${pred.frost_risk_pct}%, без защиты ${pred.min_predicted_leaf_c.toFixed(1)}°C)`;
         this.actuators.last_trigger_reason_kg = `Коргоо иштөөдө: ${activeKg} күйүк (коркунуч ${pred.frost_risk_pct}%, коргоосуз ${pred.min_predicted_leaf_c.toFixed(1)}°C)`;
@@ -492,13 +492,13 @@ export class LocalSimEngine {
           severity: "critical",
           title_ru: `❄️ Угроза заморозка (${pred.frost_risk_pct}%)`,
           title_kg: `❄️ Үшүк коркунучу (${pred.frost_risk_pct}%)`,
-          text_ru: `Прогноз минимума за 6 ч: ${pred.min_predicted_leaf_c.toFixed(1)}°C. Включены полив и обогрев.`,
+          text_ru: `Прогноз минимума за 6 ч: ${pred.min_predicted_leaf_c.toFixed(1)}°C. Включены полив и теплопушки.`,
           text_kg: `6 сааттагы минимум: ${pred.min_predicted_leaf_c.toFixed(1)}°C. Сугаруу жана жылытуу күйүк.`,
           image_b64: null,
           delivered_real_telegram: false,
           buttons: [
             { id: "sprinkler_toggle", label_ru: "💧 Полив", label_kg: "💧 Сугаруу" },
-            { id: "heater_toggle", label_ru: "🔥 Обогрев", label_kg: "🔥 Жылытуу" },
+            { id: "heater_toggle", label_ru: "🔥 Теплопушки", label_kg: "🔥 Жылыткыч" },
           ],
         });
       } else if (!isAlert) {
@@ -668,7 +668,7 @@ export class LocalSimEngine {
         severity: "info",
         title_ru: "",
         title_kg: "",
-        text_ru: `🔥 Обогрев: ${this.actuators.heater_on ? "ВКЛ" : "ВЫКЛ"}`,
+        text_ru: `🔥 Теплопушки (3×): ${this.actuators.heater_on ? "ВКЛ" : "ВЫКЛ"}`,
         text_kg: `🔥 Жылытуу: ${this.actuators.heater_on ? "КҮЙҮК" : "ӨЧҮК"}`,
         image_b64: null,
         buttons: [],
